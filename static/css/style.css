@@ -1,0 +1,530 @@
+/* --- Global Styles --- */
+:root {
+    --primary-color: #26a9e0;
+    --primary-hover: #1e87b6;
+    --secondary-color: #a0a0a0;
+    --light-bg: #050505;
+    /* Global Dark Background */
+    --card-bg: #121212;
+    /* Dark Card Background */
+    --dark-text: #ffffff;
+    /* Main White Text */
+    --light-text: #d0d0d0;
+    /* Muted White Text */
+    --border-color: #333333;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --card-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+    --border-radius: 8px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: var(--card-bg) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--dark-text) !important;
+}
+
+.navbar-brand i {
+    /* Graduation Cap Icon Style */
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-right: 8px;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.dropdown-menu {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--dark-text);
+}
+
+.dropdown-item:hover {
+    background-color: #1a1a1a;
+    color: var(--primary-color);
+}
+
+
+/* --- Global Card Styles --- */
+.card {
+    background-color: var(--card-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    background-color: rgba(38, 169, 224, 0.1);
+    /* Subtle Blue Tint */
+    border-bottom: 1px solid var(--border-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Forms & Inputs --- */
+.form-control,
+.form-select {
+    background-color: #1e1e1e !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--dark-text) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.2rem rgba(38, 169, 224, 0.25) !important;
+    background-color: #252525 !important;
+}
+
+.form-control::placeholder {
+    color: #666;
+}
+
+/* --- Tables --- */
+.table {
+    color: var(--dark-text);
+    border-color: var(--border-color);
+}
+
+.table th {
+    border-color: var(--border-color);
+    color: var(--primary-color);
+    /* Blue Headers */
+}
+
+.table td {
+    border-color: var(--border-color);
+}
+
+.table-hover tbody tr:hover {
+    color: var(--dark-text);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ========================================= */
+/* --- Dashboard Styles --- */
+/* ========================================= */
+.dashboard-header {
+    animation: slideInDown 0.5s ease-out;
+    display: flex;
+    align-items: center;
+    color: var(--dark-text);
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1.25rem;
+    border: 3px solid var(--primary-color);
+    /* Blue Border */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card,
+.subject-card,
+.analytics-card,
+.quiz-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    /* Subtle Border */
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    color: var(--dark-text);
+}
+
+.stat-card:hover,
+.subject-card:hover,
+.analytics-card:hover,
+.quiz-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-hover-shadow);
+    border-color: var(--primary-color);
+    /* Highlight on hover */
+}
+
+.stat-card-icon {
+    font-size: 2.5rem;
+    padding: 1.5rem;
+    border-radius: 50%;
+    color: white;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.icon-streak {
+    background-color: rgba(253, 126, 20, 0.2);
+    color: #fd7e14;
+}
+
+.icon-score {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+}
+
+.icon-group {
+    background-color: rgba(23, 162, 184, 0.2);
+    color: #17a2b8;
+}
+
+.subject-card-image,
+.quiz-card-image {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    /* Slightly dim images */
+    transition: opacity 0.3s;
+}
+
+.subject-card:hover .subject-card-image,
+.quiz-card:hover .quiz-card-image {
+    opacity: 1;
+}
+
+/* --- Quiz Page --- */
+.quiz-option {
+    display: block;
+    background: #1e1e1e;
+    /* Darker option bg */
+    border: 1px solid var(--border-color);
+    color: var(--dark-text);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.quiz-option:hover {
+    background-color: #252525;
+    border-color: var(--primary-color);
+}
+
+.quiz-option input[type="radio"] {
+    display: none;
+}
+
+.quiz-option input[type="radio"]:checked+label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* --- Weekly Timetable Page --- */
+.weekly-timetable-page {
+    background-color: var(--light-bg);
+    padding-bottom: 50px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.timetable-table {
+    background: var(--card-bg);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table Header */
+.table-header th {
+    background: rgba(38, 169, 224, 0.2);
+    color: var(--primary-color);
+    font-weight: 700;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Table Body */
+.timetable-table td {
+    background: var(--card-bg);
+    color: var(--dark-text);
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.timetable-table tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Light hover effect */
+    cursor: pointer;
+}
+
+/* Holiday row */
+.holiday-row td {
+    background-color: rgba(220, 53, 69, 0.1) !important;
+    color: #ff6b6b;
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* Day Icon */
+.day-icon {
+    color: var(--primary-color);
+}
+
+/* Subject Tags */
+.subject-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 15px;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 130px;
+    background-color: rgba(38, 169, 224, 0.8);
+    /* Unified Blue Tag */
+}
+
+
+/* --- Dashboard Schedule Enhancement --- */
+.dashboard-schedule-container .card {
+    background: var(--card-bg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+}
+
+.dashboard-schedule-container .nav-tabs .nav-link {
+    color: var(--secondary-color);
+}
+
+.dashboard-schedule-container .nav-tabs .nav-link.active {
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    border-color: var(--border-color) var(--border-color) var(--card-bg);
+}
+
+.dashboard-schedule-container .list-group-item {
+    background-color: #1e1e1e;
+    border: 1px solid var(--border-color);
+    color: var(--dark-text);
+}
+
+.dashboard-schedule-container .list-group-item:hover {
+    background-color: #252525;
+    transform: translateX(3px);
+}
+
+.dashboard-schedule-container .list-group-item .fw-bold {
+    color: var(--primary-color);
+}
+
+.dashboard-schedule-container .list-group-item span.subject-name {
+    color: var(--light-text);
+}
+
+.dashboard-schedule-container .card-header h5 {
+    color: var(--primary-color);
+}
+
+/* ========================================= */
+/* --- Unified Auth Page Styles (Login & Register) --- */
+/* ========================================= */
+
+.auth-container,
+.login-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem;
+    /* Ensure padding on all sides to prevent edge touching */
+    background: radial-gradient(circle at center, #1a1a2e, #000000);
+    position: relative;
+    z-index: 1;
+}
+
+/* Card Style for Login */
+.login-card {
+    background: var(--card-bg);
+    color: var(--dark-text);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    padding: 3rem;
+    width: 100%;
+    max-width: 450px;
+    /* Restored distinct width */
+    margin: auto;
+    border: 1px solid var(--border-color);
+    position: relative;
+    z-index: 2;
+}
+
+/* Fix Text color in Login Card */
+.login-card h2,
+.login-card h3,
+.login-card h4,
+.login-card h5,
+.login-card p,
+.login-card label,
+.login-card .form-text {
+    color: var(--dark-text);
+}
+
+.login-card .text-muted {
+    color: #cccccc !important;
+    /* Lighter gray for visibility on dark */
+    opacity: 0.9;
+}
+
+.login-card .form-control {
+    background-color: #1e1e1e;
+    color: white;
+    border: 1px solid #333;
+    height: 50px;
+}
+
+/* ========================================= */
+/* --- Registration Page Specifics --- */
+/* ========================================= */
+
+.register-container {
+    min-height: 100vh;
+    height: auto;
+    /* Allow container to grow if content overflows */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: radial-gradient(circle at top right, #1a1a2e, #000000);
+    overflow-y: auto;
+    /* Enable vertical scrolling */
+}
+
+/* Ensure html/body take full height for scrolling to work */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.main-block {
+    display: flex;
+    flex-wrap: wrap;
+    /* CRITICAL: Allows stacking when space is tight */
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    min-height: 600px;
+    padding: 0;
+    /* Let children handle padding */
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    /* Contains children border-radius */
+}
+
+/* Left Part (Branding) */
+.left-part {
+    flex: 1;
+    min-width: 300px;
+    /* Prevents squishing */
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background: rgba(38, 169, 224, 0.1);
+    /* Subtle blue tint */
+}
+
+.left-part i {
+    font-size: 5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.left-part h1 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Right Part (Form) */
+form {
+    flex: 1.5;
+    min-width: 350px;
+    /* Ensures form doesn't get too narrow */
+    padding: 40px;
+    background: transparent;
+}
+
+/* Responsive Handling */
+@media (max-width: 900px) {
+    .main-block {
+        flex-direction: column;
+        /* Stack vertically on smaller screens */
+        height: auto;
+        /* Allow height to grow */
+    }
+
+    .left-part,
+    form {
+        width: 100%;
+        /* Full width when stacked */
+        min-width: unset;
+    }
+
+    .left-part {
+        padding: 30px;
+        border-bottom: 1px solid var(--border-color);
+    }
+}

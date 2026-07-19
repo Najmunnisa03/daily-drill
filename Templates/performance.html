@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Performance Analytics{% endblock %}
+
+{% block content %}
+<main class="container my-5">
+    <div class="dashboard-header mb-4">
+        <h1 class="display-5 fw-bold"><i class="bi bi-graph-up-arrow text-primary me-2"></i>Your Performance Hub</h1>
+        <p class="text-muted fs-5">Detailed insights into your learning journey.</p>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="row g-4 mb-4">
+        <!-- Score Consistency -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Score Consistency (Last 10 Quizzes)</h5>
+                    <div class="chart-wrapper">
+                        <canvas id="consistencyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topic Strengths -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Topic Breakdown</h5>
+                    <div class="chart-wrapper">
+                        <canvas id="topicChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Weekly Test Improvements</h5>
+                    <div class="chart-wrapper">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Data from Django View (Safe Parsing)
+    const quizDates = JSON.parse('{{ quiz_dates|escapejs }}');
+    const quizScores = JSON.parse('{{ quiz_scores|escapejs }}');
+
+    const topicLabels = JSON.parse('{{ topic_labels|escapejs }}');
+    const topicScores = JSON.parse('{{ topic_scores|escapejs }}');
+
+    const weeklyLabels = JSON.parse('{{ weekly_labels|escapejs }}');
+    const weeklyScores = JSON.parse('{{ weekly_scores|escapejs }}');
+
+    // 1. Consistency Chart (Line)
+    new Chart(document.getElementById('consistencyChart'), {
+        type: 'line',
+        data: {
+            labels: quizDates,
+            datasets: [{
+                label: 'Daily Quiz Score (%)',
+                data: quizScores,
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true, max: 100 } }
+        }
+    });
+
+    // 2. Topic Chart (Radar or Doughnut)
+    new Chart(document.getElementById('topicChart'), {
+        type: 'doughnut',
+        data: {
+            labels: topicLabels,
+            datasets: [{
+                data: topicScores,
+                backgroundColor: ['#0d6efd', '#6610f2', '#6f42c1', '#d63384', '#dc3545', '#fd7e14'],
+            }]
+        },
+        options: {
+            responsive: true,
+        }
+    });
+
+    // 3. Weekly Improvements (Bar)
+    new Chart(document.getElementById('weeklyChart'), {
+        type: 'bar',
+        data: {
+            labels: weeklyLabels,
+            datasets: [{
+                label: 'Test Score',
+                data: weeklyScores,
+                backgroundColor: '#198754'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+{% endblock %}

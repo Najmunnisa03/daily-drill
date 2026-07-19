@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}No Group{% endblock %}
+{% block content %}
+<div class="container my-5 text-center">
+    <h2>You are not in a group yet!</h2>
+    <p>Ask an admin to assign you to a study group to start chatting.</p>
+    <a href="{% url 'student_dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

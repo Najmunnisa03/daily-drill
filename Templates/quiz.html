@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Quiz - {{ test.topic }}{% endblock %}
+
+{% block content %}
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <!-- Quiz Header -->
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                <div class="card-body p-4 bg-dark text-white d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1 fw-bold">{{ test.topic }}</h4>
+                        <div class="d-flex gap-3 small opacity-75">
+                            <span><i class="bi bi-list-ol me-1"></i> <span id="current-index-display">1</span> / {{
+                                test.total_questions }} Questions</span>
+                            <span><i class="bi bi-clock-history me-1"></i> {{ test.time_limit_minutes }} min</span>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <div class="badge bg-primary fs-5 px-3 py-2 rounded-pill shadow-sm" id="timer">
+                            <i class="bi bi-stopwatch me-2"></i>--:--
+                        </div>
+                    </div>
+                </div>
+                <!-- Progress Bar -->
+                <div class="progress rounded-0" style="height: 6px;">
+                    <div id="quiz-progress" class="progress-bar bg-primary progress-bar-striped progress-bar-animated"
+                        role="progressbar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <form method="POST" id="quizForm">
+                {% csrf_token %}
+
+                <!-- Sequential Question Container -->
+                <div id="question-container" class="position-relative">
+                    {% for item in test.quiz_data %}
+                    <div class="question-slide card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-4 {% if not forloop.first %}d-none{% endif %}"
+                        data-question-index="{{ forloop.counter0 }}">
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="badge bg-light text-primary border px-3 py-2 fw-semibold">QUESTION {{
+                                forloop.counter }}</span>
+                            <span class="badge bg-warning-subtle text-warning-emphasis border px-3 py-2">{{
+                                item.difficulty|upper }}</span>
+                        </div>
+
+                        <h3 class="fw-bold mb-4 line-height-base">{{ item.question }}</h3>
+
+                        <div class="quiz-options grid-options">
+                            {% for key, value in item.options.items %}
+                            <div class="option-item mb-3">
+                                <input type="radio" class="btn-check" name="question_{{ forloop.parentloop.counter }}"
+                                    id="q{{ forloop.parentloop.counter }}{{ key }}" value="{{ key }}" required>
+                                <label
+                                    class="btn btn-outline-secondary w-100 text-start p-3 rounded-4 d-flex align-items-center gap-3 transition-all"
+                                    for="q{{ forloop.parentloop.counter }}{{ key }}">
+                                    <span
+                                        class="option-letter bg-white border rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm"
+                                        style="width: 32px; height: 32px; flex-shrink: 0;">{{ key }}</span>
+                                    <span class="fs-5">{{ value }}</span>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="quiz-controls d-flex justify-content-between align-items-center mt-4">
+                    <button type="button"
+                        class="btn btn-outline-dark btn-lg px-4 rounded-pill fw-bold visibility-hidden" id="prev-btn">
+                        <i class="bi bi-chevron-left me-2"></i>Previous
+                    </button>
+
+                    <div class="d-flex gap-2" id="nav-dots">
+                        <!-- JS will inject dots or numbers here if needed -->
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-lg px-5 rounded-pill fw-bold shadow" id="next-btn">
+                        Next Question<i class="bi bi-chevron-right ms-2"></i>
+                    </button>
+
+                    <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill fw-bold shadow d-none"
+                        id="submit-btn">
+                        <i class="bi bi-send-check-fill me-2"></i>Submit Test
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<style>
+    .grid-options {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .option-item input:checked+label {
+        background-color: var(--bs-primary) !important;
+        border-color: var(--bs-primary) !important;
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(var(--bs-primary-rgb), 0.3);
+    }
+
+    .option-item input:checked+label .option-letter {
+        color: var(--bs-primary);
+        border-color: white;
+    }
+
+    .transition-all {
+        transition: all 0.2s ease-in-out;
+    }
+
+    .invisible-element {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .line-height-base {
+        line-height: 1.4;
+    }
+
+    /* Fade Animation */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .question-slide:not(.d-none) {
+        animation: fadeIn 0.4s ease-out;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const slides = document.querySelectorAll('.question-slide');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const progressBar = document.getElementById('quiz-progress');
+        const currentIndexDisplay = document.getElementById('current-index-display');
+        const totalQuestions = slides.length;
+        let currentIdx = 0;
+
+        function updateUI() {
+            // Update Slides
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('d-none', idx !== currentIdx);
+            });
+
+            // Update Progress
+            const progress = totalQuestions > 0 ? ((currentIdx + 1) / totalQuestions) * 100 : 0;
+            if (progressBar) progressBar.style.width = `${progress}%`;
+            if (currentIndexDisplay) currentIndexDisplay.innerText = currentIdx + 1;
+
+            // Update Buttons
+            if (prevBtn) {
+                prevBtn.classList.toggle('visibility-hidden', currentIdx === 0);
+            }
+
+            if (currentIdx === totalQuestions - 1) {
+                if (nextBtn) nextBtn.classList.add('d-none');
+                if (submitBtn) submitBtn.classList.remove('d-none');
+            } else {
+                if (nextBtn) nextBtn.classList.remove('d-none');
+                if (submitBtn) submitBtn.classList.add('d-none');
+            }
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                const currentInputs = slides[currentIdx].querySelectorAll('input[type="radio"]');
+                let answered = Array.from(currentInputs).some(i => i.checked);
+
+                if (!answered) {
+                    alert("Please select an answer before moving to the next question.");
+                    return;
+                }
+
+                if (currentIdx < totalQuestions - 1) {
+                    currentIdx++;
+                    updateUI();
+                }
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentIdx > 0) {
+                    currentIdx--;
+                    updateUI();
+                }
+            });
+        }
+
+        // Timer Logic
+        const timeLimitRaw = parseInt("{{ test.time_limit_minutes|default:30 }}");
+        let totalSeconds = isNaN(timeLimitRaw) ? 1800 : timeLimitRaw * 60;
+        const timerDisplay = document.getElementById('timer');
+        const quizForm = document.getElementById('quizForm');
+
+        if (timerDisplay) {
+            const countdown = setInterval(() => {
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                timerDisplay.innerHTML = `<i class="bi bi-stopwatch me-2"></i>${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                if (totalSeconds <= 0) {
+                    clearInterval(countdown);
+                    alert('Time is up! Submitting your test automatically.');
+                    if (quizForm) quizForm.submit();
+                }
+                totalSeconds--;
+            }, 1000);
+        }
+
+        // Initial Call
+        updateUI();
+    });
+</script>
+{% endblock %}

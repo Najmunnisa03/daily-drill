@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Weekly Timetable{% endblock %}
+
+{% block content %}
+<main class="container py-5 weekly-timetable-page">
+    <h2 class="text-center mb-4">
+        <i class="bi bi-calendar-week me-2"></i>Weekly Timetable
+    </h2>
+
+    {% if week_schedule %}
+    <table class="table timetable-table text-center align-middle">
+        <thead class="table-header">
+            <tr>
+                <th>Day</th>
+                <th>Date</th>
+                <th>Subject</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day in week_schedule %}
+                <tr class="{% if not day.subject %}holiday-row{% endif %}">
+                    <td>
+                        {% if day.subject %}
+                            <i class="bi bi-book-fill day-icon"></i>
+                        {% else %}
+                            <i class="bi bi-tree-fill day-icon"></i>
+                        {% endif %}
+                        {{ day.date|date:"l" }}
+                    </td>
+                    <td>{{ day.date|date:"F d, Y" }}</td>
+                    <td>
+                        {% if day.subject %}
+                            <span class="subject-tag subject-{{ day.subject.name|lower|slugify }}">
+                                <i class="bi bi-journal-bookmark me-1"></i>
+                                {{ day.subject.name }}
+                            </span>
+                        {% else %}
+                            <span class="holiday-text"><i class="bi bi-emoji-smile-fill me-1"></i>Holiday</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="text-center text-muted">No timetable scheduled yet.</p>
+    {% endif %}
+</main>
+
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    {% include '_student_navbar.html' %}
+
+    <div class="container my-5">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success" role="alert">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        <div class="dashboard-header mb-4">
+            <div class="avatar d-flex justify-content-center align-items-center bg-primary text-white">
+                <i class="bi bi-bar-chart-line fs-1"></i>
+            </div>
+
+
+
+            <div>
+                <h1 class="display-5 fw-bold">Analytics</h1>
+                <p class="text-muted fs-5">Here is a detailed breakdown of your performance.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card p-4 text-center">
+                    <span class="stat-card-icon icon-streak"><i class="bi bi-fire"></i></span>
+                    <h5 class="card-title">Current Streak</h5>
+                    <p class="card-text display-4 fw-bold">
+                        {{ profile.streak_count|default:0 }}
+                        {% if profile.streak_count > 0 %}
+                        <span class="streak-fire">🔥</span>
+                        {% endif %}
+                    </p>
+                    {% if profile.streak_count > 0 %}
+                    <small class="text-muted">You're on fire!</small>
+                    {% else %}
+                    <small class="text-muted">Take a test to start!</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card p-4 text-center">
+                    <span class="stat-card-icon icon-score"><i class="bi bi-clipboard-data"></i></span>
+                    <h5 class="card-title">Latest Score</h5>
+                    {% with attempts.first as latest %}
+                    {% if latest %}
+                    <p class="card-text display-4 fw-bold">
+                        {{ latest.score }}/{{ latest.total_marks }}
+                    </p>
+                    <hr>
+                    <p class="mb-0 text-start">
+                        <strong><i class="bi bi-chat-left-text-fill me-2"></i>AI Feedback:</strong>
+                        {{ latest.ai_feedback|truncatewords:20|default:"No feedback available" }}
+                    </p>
+                    {% else %}
+                    <p class="card-text display-4 fw-bold">0</p>
+                    <small class="text-muted">No tests taken yet</small>
+                    {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card p-4 text-center">
+                    <span class="stat-card-icon icon-group"><i class="bi bi-check2-circle"></i></span>
+                    <h5 class="card-title">Average Score</h5>
+                    <p class="card-text display-4 fw-bold">{{ avg_score|default:0 }}%</p>
+                    <small class="text-muted">Across {{ total_tests }} AI Tests</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="analytics-card p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-table me-2"></i>AI Test History</h4>
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Topic</th>
+                        <th>Score</th>
+                        <th>AI Feedback Snippet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                    <tr>
+                        <td>{{ attempt.completed_at|date:"M d, Y" }}</td>
+                        <td>{{ attempt.test.topic }}</td>
+                        <td>
+                            <span
+                                class="badge {% if attempt.score >= 7 %}bg-success{% else %}bg-warning text-dark{% endif %} p-2 px-3">
+                                {{ attempt.score }}/{{ attempt.total_marks }}
+                            </span>
+                        </td>
+                        <td class="text-muted small">
+                            {{ attempt.ai_feedback|truncatewords:15 }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">You haven't taken any AI tests yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

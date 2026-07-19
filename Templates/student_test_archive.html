@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Test Archive{% endblock %}
+
+{% block content %}
+<main class="container my-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center text-md-start d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="display-5 fw-bold mb-1" style="color: #26a9e0;"><i class="bi bi-journal-check me-2"></i>My
+                    Test History</h1>
+                <p class="text-white-50 fs-5">Review your past performances and study the solutions.</p>
+            </div>
+            <div class="stats-overview d-flex gap-3">
+                <div class="p-4 rounded-4 shadow-sm text-center"
+                    style="min-width: 140px; background: #121212; border: 2px solid #26a9e0;">
+                    <span class="d-block small fw-bold text-uppercase opacity-75" style="color: #26a9e0;">Total
+                        Tests</span>
+                    <span class="fs-2 fw-bold text-white">{{ archive_data|length }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden"
+                style="background: #121212; border: 1px solid #333 !important;">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="background: #121212;">
+                        <thead style="background: rgba(38, 169, 224, 0.1);">
+                            <tr>
+                                <th class="px-4 py-3 border-0" style="color: #26a9e0;">Test Name & Topic</th>
+                                <th class="py-3 border-0 text-center" style="color: #26a9e0;">Date Attempted</th>
+                                <th class="py-3 border-0 text-center" style="color: #26a9e0;">My Score</th>
+                                <th class="py-3 border-0 text-center" style="color: #26a9e0;">Group Rank</th>
+                                <th class="px-4 py-3 border-0 text-end" style="color: #26a9e0;">Study Resources</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in archive_data %}
+                            <tr style="border-bottom: 1px solid #333;">
+                                <td class="px-4 py-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box rounded-3 p-2 me-3"
+                                            style="background: rgba(38, 169, 224, 0.2); color: #26a9e0;">
+                                            <i class="bi bi-file-earmark-text fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold text-white">{{ item.test.topic }}</h6>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 text-center">
+                                    <span class="text-white-50 small">{{ item.attempt.completed_at|date:"M d, Y" }}</span>
+                                    <br>
+                                    <span class="text-white-50 small">{{ item.attempt.completed_at|time:"H:i" }}</span>
+                                </td>
+                                <td class="py-4 text-center">
+                                    <span class="fs-5 fw-bold" style="color: #26a9e0;">{{ item.attempt.score }}</span>
+                                    <span class="text-white-50">/{{ item.attempt.total_marks }}</span>
+                                </td>
+                                <td class="py-4 text-center">
+                                    {% if item.my_rank != "N/A" %}
+                                    <div class="badge border px-3 py-2 rounded-pill fw-bold"
+                                        style="background: rgba(255, 193, 7, 0.1); color: #ffc107; border-color: #ffc107 !important;">
+                                        <i class="bi bi-trophy-fill me-1"></i>Rank #{{ item.my_rank }}
+                                    </div>
+                                    {% else %}
+                                    <span class="text-white-50 small">No Rank</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{% url 'view_test_pdf' item.test.id %}" target="_blank"
+                                            class="btn btn-sm rounded-pill px-3 shadow-sm"
+                                            style="border: 1px solid #26a9e0; color: #26a9e0;">
+                                            <i class="bi bi-file-pdf me-1"></i>View Paper
+                                        </a>
+                                        <button class="btn btn-sm rounded-pill px-3 shadow-sm feedback-btn"
+                                            data-feedback="{{ item.attempt.ai_feedback|default:'No feedback available.' }}"
+                                            style="background: #26a9e0; color: #fff; border: none;">
+                                            <i class="bi bi-chat-left-text me-1"></i>Feedback
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="py-5 text-center text-white-50" style="background: #121212;">
+                                    <i class="bi bi-inbox fs-1 d-block mb-3 opacity-25" style="color: #26a9e0;"></i>
+                                    <p class="fs-5 mb-0">Your archive is empty. Take a test to start your history!</p>
+                                    <a href="{% url 'student_dashboard' %}" class="btn mt-3 rounded-pill px-4"
+                                        style="background: #26a9e0; color: #fff;">Go to Dashboard</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4"
+            style="background: #1a1a1a; color: #fff; border: 1px solid #333 !important;">
+            <div class="modal-header border-0 py-3" style="background: #26a9e0; color: #fff;">
+                <h5 class="modal-title fw-bold"><i class="bi bi-chat-left-text me-2"></i>AI Feedback Report</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 bg-white" style="color: #000;">
+                <div id="feedbackContent" class="fs-5" style="white-space: pre-wrap; line-height: 1.6;"></div>
+            </div>
+            <div class="modal-footer border-0" style="background: #1a1a1a;">
+                <button type="button" class="btn rounded-pill px-4" data-bs-dismiss="modal"
+                    style="background: #333; color: #fff;">Close Window</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const feedbackBtns = document.querySelectorAll('.feedback-btn');
+        const modal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+        const content = document.getElementById('feedbackContent');
+
+        feedbackBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                content.innerText = btn.getAttribute('data-feedback');
+                modal.show();
+            });
+        });
+    });
+</script>
+{% endblock %}

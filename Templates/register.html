@@ -1,0 +1,382 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Daily Drill</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
+    <style>
+        html,
+        body {
+            min-height: 100%;
+            height: 100%;
+        }
+
+        body,
+        div,
+        form,
+        input,
+        select,
+        p {
+            padding: 0;
+            margin: 0;
+            outline: none;
+            font-family: Roboto, Arial, sans-serif;
+            font-size: 16px;
+            color: #eee;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80") no-repeat center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            /* Added padding to ensure centering doesn't cut off on small screens */
+            box-sizing: border-box;
+        }
+
+        h1,
+        h2 {
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        h2 {
+            margin: 0 0 0 8px;
+        }
+
+        .main-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            min-height: 600px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+            /* Extra safe margin */
+            margin-bottom: 20px;
+        }
+
+        .left-part,
+        form {
+            padding: 25px;
+        }
+
+        .left-part {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fa-graduation-cap {
+            font-size: 72px;
+            margin-bottom: 20px;
+            color: #26a9e0;
+        }
+
+        form {
+            background: rgba(0, 0, 0, 0.7);
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .title i {
+            color: #26a9e0;
+            font-size: 24px;
+        }
+
+        .info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Styling Django Inputs */
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 5px;
+            margin-bottom: 20px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #eee;
+            color: #fff;
+            font-family: inherit;
+        }
+
+        /* Remove default Bootstrap focus styles if any conflict */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-bottom: 2px solid #26a9e0;
+            box-shadow: none;
+            background: transparent;
+            color: #fff;
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        /* Adjust Select Options */
+        option {
+            background: #111;
+            color: #fff;
+            border: none;
+            padding: 10px;
+        }
+
+        /* Checkbox special handling */
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        /* File Input */
+        input[type="file"] {
+            padding: 5px 0;
+        }
+
+        /* Button */
+        button {
+            padding: 12px 5px;
+            margin-top: 20px;
+            border-radius: 5px;
+            border: none;
+            background: #26a9e0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #1e87b6;
+        }
+
+        /* Alert Styling Override */
+        .alert {
+            border-radius: 5px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px;
+        }
+
+        .alert-danger {
+            border-left: 4px solid #ff4444;
+        }
+
+        .alert-success {
+            border-left: 4px solid #00C851;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #26a9e0;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .field-wrapper {
+            margin-bottom: 15px;
+        }
+
+        .field-wrapper label {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .error-list {
+            color: #ff4444;
+            font-size: 12px;
+            list-style: none;
+            padding: 0;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        @media (min-width: 768px) {
+            .main-block {
+                flex-direction: row;
+            }
+
+            .left-part {
+                flex: 1;
+                height: auto;
+                border-right: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            form {
+                flex: 2;
+                background: transparent;
+                /* Merge with container on desktop */
+                padding-left: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-block">
+        <div class="left-part">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>Daily Drill</h1>
+            <p>Master your skills efficiently</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="title">
+                <i class="fas fa-pencil-alt"></i>
+                <h2>Register here</h2>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if form.non_field_errors %}
+            <ul class="error-list">
+                {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <div class="info">
+                <!-- Username -->
+                <div class="field-wrapper">
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                    <ul class="error-list">{% for error in form.username.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <!-- Email -->
+                <div class="field-wrapper">
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                    <ul class="error-list">{% for error in form.email.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <!-- Names Row -->
+                <div style="display: flex; gap: 10px;">
+                    <div class="field-wrapper" style="flex: 1;">
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}<ul class="error-list">{% for error in form.first_name.errors %}
+                            <li>{{ error }}</li>{% endfor %}
+                        </ul>{% endif %}
+                    </div>
+                    <div class="field-wrapper" style="flex: 1;">
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}<ul class="error-list">{% for error in form.last_name.errors %}
+                            <li>{{ error }}</li>{% endfor %}
+                        </ul>{% endif %}
+                    </div>
+                </div>
+
+                <!-- Passwords -->
+                <div class="field-wrapper">
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                    <ul class="error-list">{% for error in form.password.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+                <div class="field-wrapper">
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                    <ul class="error-list">{% for error in form.password2.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <!-- Extra Fields -->
+                <div class="field-wrapper">
+                    <label>Phone Number</label>
+                    {{ form.phone_no }}
+                </div>
+
+                <div class="field-wrapper">
+                    <label>Group</label>
+                    {{ form.group }}
+                </div>
+
+                <div class="field-wrapper">
+                    <label>Profile Image</label>
+                    {{ form.profile_image }}
+                </div>
+
+            </div>
+
+            <button type="submit">Submit</button>
+            <div class="login-link">
+                Already have an account? <a href="{% url 'login_page' %}">Log In</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Script to ensure placeholders are set if missing from Django widgets -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Helper to set placeholder if empty
+            function setPlaceholder(name, text) {
+                const el = document.querySelector(`[name="${name}"]`);
+                if (el && !el.getAttribute('placeholder')) {
+                    el.setAttribute('placeholder', text);
+                }
+            }
+
+            setPlaceholder('username', 'Username');
+            setPlaceholder('email', 'Email');
+            setPlaceholder('first_name', 'First Name');
+            setPlaceholder('last_name', 'Last Name');
+            setPlaceholder('password', 'Password');
+            setPlaceholder('password2', 'Confirm Password');
+            setPlaceholder('phone_no', 'Phone Number (Optional)');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'student_dashboard' %}">
+            <i class="fas fa-graduation-cap"></i> Daily Drill
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'student_dashboard' %}">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'performance_dashboard' %}">Performance Graphs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'student_test_archive' %}">My Test History</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'weekly_timetable' %}">Weekly Timetable</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-danger fw-bold" href="{% url 'logout_page' %}">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </li>
+
+                <li class="nav-item d-flex align-items-center ms-3">
+                    <img src="{% if request.user.profile.image %}{{ request.user.profile.image.url }}{% else %}https://ui-avatars.com/api/?name={{ request.user.get_full_name|default:request.user.username }}&background=26a9e0&color=fff&bold=true&format=svg{% endif %}"
+                        alt="Profile" class="rounded-circle me-2" width="40" height="40"
+                        style="object-fit:cover; border:2px solid #26a9e0;">
+                    <span class="fw-semibold">
+                        {{ request.user.first_name|default:request.user.username }}
+                    </span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
