@@ -4,42 +4,61 @@ A full-stack Django web application designed to help students practice daily thr
 
 ---
 
-## Features
+## Overview
 
-### Admin Panel
-*   Create and schedule weekly timetables for subjects
-*   Upload or AI-generate quiz questions using Google Gemini
-*   Manage students, groups, and registrations
-*   View detailed student performance analytics
-*   Generate and download test PDFs automatically
+DailyDrill tackles the challenge of daily academic consistency by providing students with AI-generated, scheduled quizzes and immediate personalized feedback. By grouping students and displaying leaderboards, the platform introduces a gamified competitive edge to everyday learning.
 
-### Student Dashboard
-*   Take timed quizzes on scheduled topics
-*   Receive AI-powered personalized feedback after every test
-*   Track daily streaks to stay motivated
-*   View test history and score archive
-*   Communicate with group members via built-in real-time chat
-*   Manage profile and profile photo
+---
 
-### AI Integration (Google Gemini)
-*   Automatically generates MCQ quiz questions by topic
-*   Supports custom difficulty distribution (Easy / Medium / Hard)
-*   Provides detailed personalized feedback after test completion
-*   Falls back gracefully to demo mode if no API key is configured
+## Core Features
+
+### Administrator Module
+*   **Intelligent Quiz Generation:** Utilize the Google Gemini API to dynamically generate multiple-choice quizzes on any subject. Administrators can specify the exact number of questions, time limits, and a precise difficulty distribution (e.g., 5 Easy, 3 Medium, 2 Hard).
+*   **Automated PDF Processing:** Automatically compiles AI-generated quizzes into professional PDF documents using ReportLab for offline distribution or archiving.
+*   **Weekly Timetable Scheduling:** Plan the curriculum by assigning specific subjects or test days to calendar dates, automatically surfacing these requirements on the student dashboard.
+*   **Advanced Analytics & Profiling:** Deep dive into individual student metrics including their average score, total tests attempted, and specific rank within their assigned study groups.
+*   **Group Management:** Organize students into study groups and monitor collective performance through aggregated group leaderboards.
+
+### Student Module
+*   **Gamified Dashboard:** Track daily practice streaks, view upcoming scheduled tests, and monitor the study group leaderboard in real-time.
+*   **Automated Testing Interface:** Take timed, scheduled quizzes directly within the browser. The system enforces strict single-attempt policies and enforces date-based access control.
+*   **Instant AI-Powered Feedback:** Upon submission, the Google Gemini API analyzes the student's specific answers and generates highly personalized, constructive feedback to address knowledge gaps immediately.
+*   **Performance Analytics:** View detailed visual analytics regarding consistency, topic-based strengths and weaknesses, and historical score trends.
+*   **Historical Archive & Rank:** Access a complete archive of past test attempts, including the ability to download the original test PDF and view their specific rank compared to their group members for that exact test.
+*   **Real-Time Group Chat:** Communicate with study group members via a WebSocket-powered (Django Channels) real-time chat interface.
+
+---
+
+## Project Structure
+
+```
+daily-drill/
+├── DailyDrill/          # Core Django project settings, WSGI/ASGI configurations, and root routing
+├── admin_panel/         # Administrative views: scheduling, student analytics, AI generation triggers
+├── student_panel/       # Student-facing views: dashboard, quiz interfaces, and performance charts
+├── quiz/                # Core logic for Test Documents, Questions, and Student Test Attempts
+├── planner/             # Weekly timetable and subject scheduling models
+├── communication/       # WebSocket-based group chat implementation
+├── users/               # Custom user profiles, authentication, and study group models
+├── core/                # Shared utilities including the Gemini AI wrapper and ReportLab PDF generator
+├── Templates/           # HTML templates organized by application context
+├── static/              # CSS, JavaScript assets, and client-side charting scripts
+├── media/               # Storage for user profile images and auto-generated PDFs
+├── .env.example         # Template for required environment variables
+├── .gitignore           # Version control exclusion rules
+└── requirements.txt     # Python dependencies
+```
 
 ---
 
 ## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| Backend | Django 5.2 |
-| AI Integration | Google Gemini API (`google-generativeai`) |
-| Real-time Communication| Django Channels + Daphne (WebSockets) |
-| Database | SQLite (default) |
-| PDF Generation | ReportLab |
-| Authentication | Django Built-in Auth |
-| Frontend | HTML, CSS, JavaScript |
+*   **Backend:** Django 5.2
+*   **AI Integration:** Google Gemini API (`google-generativeai`)
+*   **Real-time Communication:** Django Channels + Daphne (WebSockets)
+*   **Database:** SQLite (Development)
+*   **PDF Generation:** ReportLab
+*   **Frontend:** HTML, CSS, JavaScript (Chart.js for Analytics)
 
 ---
 
@@ -114,48 +133,14 @@ The application will be accessible at:
 
 ---
 
-## Project Structure
-
-```
-daily-drill/
-├── DailyDrill/          # Django project settings and URLs
-├── admin_panel/         # Admin views: quiz creation, scheduling, analytics
-├── student_panel/       # Student views: dashboard, streaks, profile
-├── quiz/                # Quiz models, test attempts, PDF storage
-├── planner/             # Weekly timetable and subject scheduling
-├── communication/       # Group chat (WebSocket-based)
-├── users/               # Custom user profile and student groups
-├── core/                # Shared utilities: AI helper, PDF generator
-├── Templates/           # HTML templates
-├── static/              # CSS, JavaScript assets
-├── .env.example         # Environment variable template
-└── requirements.txt     # Python dependencies
-```
-
----
-
 ## Environment Variables
 
 | Variable | Description |
 |---|---|
 | `SECRET_KEY` | Django secret key (Required) |
-| `GEMINI_API_KEY` | Google Gemini API key for AI features |
+| `GEMINI_API_KEY` | Google Gemini API key for AI features (Required) |
 
 *Important: Never commit your `.env` file. It is explicitly listed in `.gitignore`.*
-
----
-
-## Pages Overview
-
-| Path | Description |
-|---|---|
-| `/` | Login page |
-| `/register/` | Student registration |
-| `/student/dashboard/` | Student home with streak and schedule |
-| `/admin-panel/dashboard/` | Admin home with analytics |
-| `/quiz/` | Active quiz interface |
-| `/student/archive/` | Past test results |
-| `/communication/` | Group chat room |
 
 ---
 
